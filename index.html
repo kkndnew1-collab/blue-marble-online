@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블루마블 온라인</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>🌍 블루마블 온라인</h1><p id="subtitle">친구 4명과 함께하는 온라인 세계여행 보드게임</p></div>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="ja">日本語</option></select></header>
+<main>
+<section id="lobby" class="panel">
+<h2 data-i="welcome">게임 시작</h2>
+<label><span data-i="nickname">닉네임</span><input id="name" maxlength="14" placeholder="이름"></label>
+<div class="actions"><button id="create" data-i="create">새 방 만들기</button></div>
+<div class="join"><input id="code" maxlength="6" placeholder="방 코드"><button id="join" data-i="join">방 참가</button></div>
+<p class="hint" data-i="hint">방을 만든 뒤 표시되는 코드를 친구 3명에게 공유하세요.</p>
+</section>
+<section id="game" hidden>
+<div class="topline"><div><b data-i="room">방 코드</b> <strong id="roomCode"></strong> <button id="copy" class="small" data-i="copy">복사</button></div><div id="status"></div></div>
+<div class="layout">
+<div class="board" id="board"></div>
+<aside class="panel side"><h2 data-i="players">플레이어</h2><div id="players"></div><hr>
+<div class="turnbox"><div id="turnText"></div><div id="dice">🎲</div><div class="actions vertical">
+<button id="roll" data-i="roll">주사위 굴리기</button>
+<button id="buy" hidden data-i="buy">땅 구매</button>
+<button id="skip" hidden data-i="skip">구매 안 함</button>
+<button id="end" hidden data-i="end">턴 종료</button>
+</div></div>
+<p id="message" class="message"></p>
+</aside></div>
+</section>
+</main>
+<footer>친구에게 방 코드를 공유해 함께 플레이하세요 · 데모 게임</footer>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
